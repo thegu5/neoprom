@@ -24,6 +24,12 @@
 				"default": "./dist/middleware/hono.js"
 			}
 		},
+		"./express": {
+			"import": {
+				"types": "./dist/middleware/express.d.ts",
+				"default": "./dist/middleware/express.js"
+			}
+		},
 		"./package.json": "./package.json"
 	},
 	"files": [
