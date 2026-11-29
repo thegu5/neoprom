@@ -65,7 +65,6 @@ export function buildHttpMetrics(options?: PrometheusOptions) {
 		name: "http_request_duration_seconds",
 		namespace: options?.prefix,
 		help: "Duration of HTTP requests in seconds",
-		unit: "seconds",
 		labelNames,
 		// https://opentelemetry.io/docs/specs/semconv/http/http-metrics/#metric-httpserverrequestduration
 		buckets: [

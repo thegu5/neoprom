@@ -70,7 +70,6 @@ describe("buildHttpMetrics", () => {
 	it("builds the standard HTTP metrics", () => {
 		const { requestDuration, requestsTotal } = buildHttpMetrics();
 		assert.equal(requestDuration.name, "http_request_duration_seconds");
-		assert.equal(requestDuration.unit, "seconds");
 		assert.deepEqual(requestDuration.labelNames, [
 			"method",
 			"route",
