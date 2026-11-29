@@ -57,6 +57,7 @@ const fastify = Fastify();
 fastify.register(prometheus());
 ```
 Middleware can also take a custom metrics path, as well as a registry:
+
 ```ts
 import { Hono } from "hono";
 import { Counter, globalRegistry } from "@gu5/neoprom";
@@ -80,7 +81,6 @@ app.use(
 	}),
 );
 ```
-
 
 ## Histograms vs Summaries
 

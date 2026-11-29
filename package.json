@@ -56,14 +56,14 @@
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "^12.16.1",
+			"version": "^12.23.0",
 			"onFail": "download"
 		}
 	},
 	"peerDependencies": {
-		"express": "^5.3.0",
+		"express": "^5.0.0",
 		"fastify": "^5.0.0",
-		"hono": "^4.13.13"
+		"hono": "^4.0.0"
 	},
 	"peerDependenciesMeta": {
 		"hono": {
@@ -77,13 +77,13 @@
 		}
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.4",
-		"@hono/node-server": "^2.1.5",
+		"@biomejs/biome": "^2.6.9",
+		"@hono/node-server": "^2.1.11",
 		"@types/express": "^5.0.6",
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"express": "^5.3.0",
-		"fastify": "^5.0.0",
-		"hono": "^4.13.14",
+		"fastify": "^5.12.8",
+		"hono": "^4.13.23",
 		"typescript": "^7.0.2"
 	}
 }
