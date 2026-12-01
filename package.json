@@ -66,13 +66,13 @@
 		"hono": "^4.0.0"
 	},
 	"peerDependenciesMeta": {
-		"hono": {
-			"optional": true
-		},
 		"express": {
 			"optional": true
 		},
 		"fastify": {
+			"optional": true
+		},
+		"hono": {
 			"optional": true
 		}
 	},

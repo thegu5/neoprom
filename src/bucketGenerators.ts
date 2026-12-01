@@ -17,7 +17,7 @@ export function linearBuckets(start: number, width: number, count: number) {
 		throw new Error("Linear buckets needs a positive count");
 	}
 
-	return Array.from({ length: count - 1  }, (_, i) => start + i * width);
+	return Array.from({ length: count - 1 }, (_, i) => start + i * width);
 }
 
 /**
