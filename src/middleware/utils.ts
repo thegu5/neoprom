@@ -5,6 +5,11 @@ import { Registry, RegistryContentType } from "../registry.ts";
 export interface PrometheusOptions {
 	/** Registry for HTTP and custom metrics. Defaults to a new, isolated registry */
 	registry?: Registry;
+	/**
+	 * Whether to include HTTP metrics (http_request_duration_seconds, http_requests_total)
+	 * Defaults to true
+	 */
+	includeHttpMetrics?: boolean;
 	/** Prefix for all HTTP metrics */
 	prefix?: string;
 	/** Full path to serve the metrics on. Defaults to `/metrics` */
@@ -16,8 +21,12 @@ export const UNMATCHED_ROUTE = "*";
 export function createMiddlewareHelper(options: PrometheusOptions = {}) {
 	const registry = options.registry ?? new Registry();
 	const metricsPath = options.metricsPath ?? "/metrics";
+
+	const includeHttpMetrics = options.includeHttpMetrics ?? true;
 	const { requestDuration, requestsTotal } = buildHttpMetrics(options);
-	registry.register(requestDuration, requestsTotal);
+	if (includeHttpMetrics) {
+		registry.register(requestDuration, requestsTotal);
+	}
 
 	return {
 		registry,
@@ -39,6 +48,7 @@ export function createMiddlewareHelper(options: PrometheusOptions = {}) {
 		},
 
 		startRequest() {
+			if (!includeHttpMetrics) return (..._args: unknown[]) => {};
 			const start = performance.now();
 			return (result: {
 				method: string;
