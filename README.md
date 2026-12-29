@@ -89,7 +89,7 @@ Histograms and Summaries appear similar at first glance, but have very different
 Histograms must have buckets defined up-front, so you must have a general idea of what
 the values you're going to track look like (0.0001? 10,000?). Once ingested in a Prometheus server, they are then very flexible to work with.
 
-On the other hand, Summaries can calculate your buckets for you based on percentiles (a reasonable set is provided as the `PERCENTILES` export). Summaries can also track values for the lifetime of the process (default behavior), or over a sliding time window. This lets you answer specific complex questions like "what's the average latncy of the worst 1% of requests in the last 10 minutes", but once the data is ingested in a Prometheus server, it's more difficult to work with (aggregate over time, etc).
+On the other hand, Summaries can calculate your buckets for you based on percentiles (a reasonable set is provided as the `PERCENTILES` export). Summaries can also track values for the lifetime of the process (default behavior), or over a sliding time window. This lets you answer specific complex questions like "what's the average latency of the worst 1% of requests in the last 10 minutes", but once the data is ingested in a Prometheus server, it's more difficult to work with (aggregate over time, etc).
 
 Further reading: https://prometheus.io/docs/practices/histograms/
 
