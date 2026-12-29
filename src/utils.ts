@@ -90,6 +90,18 @@ export function createHook<L extends string>(
 				const endHook = startHook(labels);
 				try {
 					const result = func.call(this, ...args);
+					if (result instanceof Promise) {
+						return result.then(
+							(v) => {
+								endHook();
+								return v;
+							},
+							(e) => {
+								if (options?.includeExceptions) endHook();
+								throw e;
+							},
+						);
+					}
 					endHook();
 					return result;
 				} catch (error) {
