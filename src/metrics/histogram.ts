@@ -80,7 +80,7 @@ export class Histogram<
 
 		const bucket = this.#buckets.find((b) => value <= b);
 
-		if (!bucket) return;
+		if (bucket === undefined) return;
 
 		entry.bucketValues.set(bucket, (entry.bucketValues.get(bucket) ?? 0) + 1);
 	}
