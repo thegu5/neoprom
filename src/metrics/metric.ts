@@ -76,8 +76,12 @@ export abstract class Metric<
 
 	protected valueMap = new Map<string, V>();
 
-	constructor(config: MetricConfiguration<T, L>) {
-		const name = buildMetricName(config);
+	constructor(config: MetricConfiguration<T, L>, suffix = "") {
+		const base =
+			suffix && config.name.endsWith(suffix)
+				? config.name.slice(0, -suffix.length)
+				: config.name;
+		const name = buildMetricName({ ...config, name: base }) + suffix;
 		validateMetricName(name);
 
 		this.unit = config.unit;

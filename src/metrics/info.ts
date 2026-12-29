@@ -8,10 +8,7 @@ export class Info<L extends string = string> extends Metric<
 > {
 	constructor(options: Omit<MetricConfiguration<Info<L>, L>, "unit">) {
 		// normalize name so it's the same between the prometheus text format and openmetrics
-		if (!options.name.endsWith("_info")) {
-			options.name += "_info";
-		}
-		super(options);
+		super(options, "_info");
 	}
 
 	set(info: Record<string, string>): void;
