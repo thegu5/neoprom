@@ -63,14 +63,14 @@ export class Gauge<L extends string = string> extends Metric<
 	 * @param labels Object with label keys and their values
 	 * @param value The value to set
 	 */
-	set(labels: LabelObject<L>, value?: number): void;
+	set(labels: LabelObject<L>, value: number): void;
 	/**
 	 * Set gauge
 	 * @param value The value to set
 	 */
-	set(value?: number): void;
+	set(value: number): void;
 	set(param1?: LabelObject<L> | number, param2?: number) {
-		const [value, labels] = parseMetricParams(param1, param2, 1);
+		const [value, labels] = parseMetricParams(param1, param2, NaN);
 
 		const hashed = hashLabels(labels);
 		const entry = this.valueMap.get(hashed);
@@ -154,7 +154,7 @@ export class Gauge<L extends string = string> extends Metric<
 			dec: (value?: number) => {
 				this.dec(labels, value);
 			},
-			set: (value?: number) => {
+			set: (value: number) => {
 				this.set(labels, value);
 			},
 			zero: () => {
