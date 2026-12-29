@@ -13,25 +13,25 @@
 	"sideEffects": false,
 	"exports": {
 		".": {
-			"import": {
+			"default": {
 				"types": "./dist/index.d.ts",
 				"default": "./dist/index.js"
 			}
 		},
 		"./hono": {
-			"import": {
+			"default": {
 				"types": "./dist/middleware/hono.d.ts",
 				"default": "./dist/middleware/hono.js"
 			}
 		},
 		"./express": {
-			"import": {
+			"default": {
 				"types": "./dist/middleware/express.d.ts",
 				"default": "./dist/middleware/express.js"
 			}
 		},
 		"./fastify": {
-			"import": {
+			"default": {
 				"types": "./dist/middleware/fastify.d.ts",
 				"default": "./dist/middleware/fastify.js"
 			}
