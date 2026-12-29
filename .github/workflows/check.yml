@@ -25,3 +25,5 @@ jobs:
         run: pnpm biome ci
       - name: Check types
         run: pnpm tsc
+      - name: Run tests
+        run: pnpm test
