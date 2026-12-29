@@ -51,7 +51,7 @@
 		"test:integrated": "nix-build ./test/integrated/prometheus-scrape.nix"
 	},
 	"engines": {
-		"node": ">=22.0.0"
+		"node": ">=25.0.0"
 	},
 	"devEngines": {
 		"packageManager": {

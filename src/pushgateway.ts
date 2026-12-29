@@ -41,11 +41,11 @@ export class Pushgateway {
 			.filter(([key]) => key !== "job")
 			.map(
 				([key, value]) =>
-					`/${encodeURIComponent(key)}/${encodeURIComponent(value)}`,
+					segment(key, value),
 			)
 			.join("");
 
-		url.pathname += `metrics/job/${encodeURIComponent(groupings.job)}${groupStr}`;
+		url.pathname += `metrics${segment("job", groupings.job)}${groupStr}`;
 
 		let body: RequestInit["body"];
 		if (method !== "DELETE") {
@@ -76,4 +76,14 @@ export class Pushgateway {
 			);
 		}
 	}
+}
+
+function segment(name: string, value: string) {
+  if (value === "" || value === "." || value === ".." || value.includes("/")) {
+    const bytes = new TextEncoder().encode(value);
+    const b64 = bytes.toBase64({ alphabet: "base64url", omitPadding: true }) || "=";
+
+    return `/${encodeURIComponent(name)}@base64/${b64}`;
+  }
+  return `/${encodeURIComponent(name)}/${encodeURIComponent(value)}`;
 }
