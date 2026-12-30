@@ -39,10 +39,7 @@ export class Pushgateway {
 
 		const groupStr = Object.entries(groupings)
 			.filter(([key]) => key !== "job")
-			.map(
-				([key, value]) =>
-					segment(key, value),
-			)
+			.map(([key, value]) => segment(key, value))
 			.join("");
 
 		url.pathname += `metrics${segment("job", groupings.job)}${groupStr}`;
@@ -79,11 +76,12 @@ export class Pushgateway {
 }
 
 function segment(name: string, value: string) {
-  if (value === "" || value === "." || value === ".." || value.includes("/")) {
-    const bytes = new TextEncoder().encode(value);
-    const b64 = bytes.toBase64({ alphabet: "base64url", omitPadding: true }) || "=";
+	if (value === "" || value === "." || value === ".." || value.includes("/")) {
+		const bytes = new TextEncoder().encode(value);
+		const b64 =
+			bytes.toBase64({ alphabet: "base64url", omitPadding: true }) || "=";
 
-    return `/${encodeURIComponent(name)}@base64/${b64}`;
-  }
-  return `/${encodeURIComponent(name)}/${encodeURIComponent(value)}`;
+		return `/${encodeURIComponent(name)}@base64/${b64}`;
+	}
+	return `/${encodeURIComponent(name)}/${encodeURIComponent(value)}`;
 }
